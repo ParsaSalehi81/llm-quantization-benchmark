@@ -1,0 +1,10 @@
+[project]
+name = "llm-quantization-benchmark"
+version = "1.0.0"
+description = "Paired GSM8K evaluation and Metal inference benchmarks for Qwen2.5"
+requires-python = ">=3.13,<3.14"
+dependencies = ["matplotlib>=3.10,<4"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
