@@ -1,0 +1,322 @@
+{
+  "038324ab747b": {
+    "model": "Q4_K_M",
+    "block": 3,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:49:43.425285+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 508.990229832998,
+    "load_s": 1.4667900830099825,
+    "peak_bytes": 1770457488,
+    "count": 329,
+    "end": {
+      "utc": "2027-01-01T17:58:15.191485+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "31d6009e1bb2": {
+    "model": "Q4_K_M",
+    "block": 2,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:31:41.027784+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 9.754486792022362,
+    "load_s": 1.2510629169992171,
+    "peak_bytes": 1271842616,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:31:53.110549+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "42f7360ee865": {
+    "model": "Q8_0",
+    "block": 2,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:31:23.697728+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 13.60893037499045,
+    "load_s": 2.0852662909892388,
+    "peak_bytes": 2051131744,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:31:40.865252+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "48a04d7677b5": {
+    "model": "Q4_K_M",
+    "block": 0,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:07:50.129876+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 6.885888707998674,
+    "load_s": 1.2651000409969129,
+    "peak_bytes": 1273087800,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:07:59.219023+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "4e5662ebcb7d": {
+    "model": "Q4_K_M",
+    "block": 0,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:12:51.530679+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 360.63209333398845,
+    "load_s": 1.3696071250014938,
+    "peak_bytes": 1766394208,
+    "count": 330,
+    "end": {
+      "utc": "2027-01-01T17:18:54.513334+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "6913102474f6": {
+    "model": "Q4_K_M",
+    "block": 2,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:38:32.305845+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 633.923575333989,
+    "load_s": 1.5752753329870757,
+    "peak_bytes": 1769834920,
+    "count": 330,
+    "end": {
+      "utc": "2027-01-01T17:49:09.101761+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "6ff9148a4427": {
+    "model": "Q4_K_M",
+    "block": 3,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:49:09.389488+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 11.49642095901072,
+    "load_s": 1.5575031250191387,
+    "peak_bytes": 1272350496,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:49:23.721150+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "7aec6d46db35": {
+    "model": "Q8_0",
+    "block": 3,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:49:23.834986+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 15.662440209009219,
+    "load_s": 2.308044665987836,
+    "peak_bytes": 2048690504,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:49:43.318296+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "83391347ba7a": {
+    "model": "Q8_0",
+    "block": 1,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:19:04.949125+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 10.740757999999914,
+    "load_s": 1.8772494580189232,
+    "peak_bytes": 2048936288,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:19:18.913462+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "aa52d1922c77": {
+    "model": "Q8_0",
+    "block": 1,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:25:46.159615+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 333.6277074170066,
+    "load_s": 2.100393166008871,
+    "peak_bytes": 2535885704,
+    "count": 330,
+    "end": {
+      "utc": "2027-01-01T17:31:23.303441+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "ab65c01405c3": {
+    "model": "Q8_0",
+    "block": 3,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:58:15.368975+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 509.28534654100076,
+    "load_s": 2.104819874977693,
+    "peak_bytes": 2537343928,
+    "count": 329,
+    "end": {
+      "utc": "2027-01-01T18:06:48.254774+00:00",
+      "power": "Now drawing from 'AC Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "bf38293da565": {
+    "model": "Q8_0",
+    "block": 0,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:07:37.262070+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 9.450627833022736,
+    "load_s": 1.9814675409870688,
+    "peak_bytes": 2051639648,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:07:49.954403+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "c4a7d04ab7c4": {
+    "model": "Q8_0",
+    "block": 0,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:07:59.339565+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 288.8950913340086,
+    "load_s": 1.77505458300584,
+    "peak_bytes": 2547600264,
+    "count": 330,
+    "end": {
+      "utc": "2027-01-01T17:12:51.237977+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "cff23d74052f": {
+    "model": "Q4_K_M",
+    "block": 1,
+    "section": "timing",
+    "slots": 1,
+    "start": {
+      "utc": "2027-01-01T17:18:54.685307+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 7.787351875012973,
+    "load_s": 1.2556286659964826,
+    "peak_bytes": 1273202464,
+    "count": 3,
+    "end": {
+      "utc": "2027-01-01T17:19:04.839420+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "e27c8f7b0636": {
+    "model": "Q4_K_M",
+    "block": 1,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:19:19.088283+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 384.4660512499977,
+    "load_s": 1.4680552079807967,
+    "peak_bytes": 1770097040,
+    "count": 330,
+    "end": {
+      "utc": "2027-01-01T17:25:45.974369+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  },
+  "f38769e654ed": {
+    "model": "Q8_0",
+    "block": 2,
+    "section": "answers",
+    "slots": 16,
+    "start": {
+      "utc": "2027-01-01T17:31:53.231343+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "elapsed_s": 395.36933250000584,
+    "load_s": 1.9902587909891736,
+    "peak_bytes": 2548435872,
+    "count": 330,
+    "end": {
+      "utc": "2027-01-01T17:38:31.911518+00:00",
+      "power": "Now drawing from 'Battery Power'",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "config": {
+    "models": [
+      "Q8_0",
+      "Q4_K_M"
+    ],
+    "system": "Solve the problem step by step using a short list of arithmetic equations only. No prose. Write the final answer on a separate line in the format #### <number>.",
+    "context": 1024,
+    "max_tokens": 256,
+    "slots": 16,
+    "threads": 4,
+    "seed": 2026,
+    "timeout_s": 180,
+    "blocks": 4,
+    "test_count": 1319,
+    "performance": {
+      "train_ids": [
+        10,
+        11,
+        12
+      ],
+      "tokens": 96
+    }
+  },
+  "environment": {
+    "hw.model": "MacBookAir10,1",
+    "machdep.cpu.brand_string": "Apple M1",
+    "hw.memsize": "8589934592",
+    "hw.ncpu": "8",
+    "os": "27.3.1",
+    "arch": "arm64",
+    "python": "3.13.18",
+    "llama": "version: 1.3.0-dev (build 13885, commit 7f5d6806d)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64"
+  },
+  "models": {
+    "Q8_0": {
+      "sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "bytes": 1894538688
+    },
+    "Q4_K_M": {
+      "sha256": "3c7f3c78a004f77a8201fe5e6c12d67fa3522ebadcc60e4fa0e1603f9ebcfaf8",
+      "bytes": 1117327296
+    }
+  },
+  "inputs": {
+    "llama.tar.gz": {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13885/llama-b13885-bin-macos-arm64.tar.gz",
+      "sha256": "68406154be80a54068aebdc8ede9e7721384d025fdcd234b34fa7a356ac352dd"
+    },
+    "train.jsonl": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl",
+      "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+    },
+    "test.jsonl": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+      "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    },
+    "F16.gguf": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-fp16.gguf",
+      "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649"
+    }
+  },
+  "engine_sha256": "a57b577e31febbb24a8cc5a1f571de7c9db120488e3b5d06a6ebdd52a8f47740",
+  "server_sha256": "f72e3b8568b4feb24582ab06738f0483492f741310879916a167d5568209b1e7",
+  "options": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-b",
+    "512",
+    "-ub",
+    "512",
+    "--no-kv-unified",
+    "--no-cache-prompt",
+    "--cache-ram",
+    "0",
+    "--no-context-shift",
+    "--no-ui",
+    "--fit",
+    "off",
+    "--load-mode",
+    "none",
+    "-lv",
+    "4"
+  ],
+  "sampling": {
+    "temperature": 0.0,
+    "top_k": 1,
+    "samplers": [
+      "top_k"
+    ],
+    "repeat_penalty": 1.0,
+    "dynatemp_range": 0.0,
+    "n_probs": 0,
+    "mirostat": 0
+  },
+  "split": "test"
+}

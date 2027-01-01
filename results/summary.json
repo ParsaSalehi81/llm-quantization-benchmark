@@ -1,0 +1,71 @@
+{
+  "models": {
+    "Q8_0": {
+      "n": 1319,
+      "correct": 702,
+      "accuracy": 0.5322213798332069,
+      "methods": {
+        "conclusion": 124,
+        "last_line": 500,
+        "marked": 485,
+        "truncated": 152,
+        "unparsed": 58
+      },
+      "timing_requests": 12,
+      "prompt_tps": 426.6444396095768,
+      "decode_tps": 26.158871573698715,
+      "latency_ms": 3955.663041982916,
+      "load_s": 2.033366915988154,
+      "peak_bytes": 2051639648,
+      "file_bytes": 1894538688,
+      "evaluation_peak_bytes": 2548435872,
+      "evaluation_sessions_complete": true,
+      "evaluation_s": 1527.1774777920218,
+      "outputs_with_usage": 1319,
+      "output_tokens": 156558,
+      "mean_tokens": 118.69446550416983
+    },
+    "Q4_K_M": {
+      "n": 1319,
+      "correct": 662,
+      "accuracy": 0.5018953752843063,
+      "methods": {
+        "conclusion": 139,
+        "last_line": 677,
+        "marked": 198,
+        "truncated": 206,
+        "unparsed": 99
+      },
+      "timing_requests": 12,
+      "prompt_tps": 398.54990263450554,
+      "decode_tps": 37.665892887729655,
+      "latency_ms": 2819.7402709920425,
+      "load_s": 1.2603643534966977,
+      "peak_bytes": 1273202464,
+      "file_bytes": 1117327296,
+      "evaluation_peak_bytes": 1770457488,
+      "evaluation_sessions_complete": true,
+      "evaluation_s": 1888.0119497509731,
+      "outputs_with_usage": 1319,
+      "output_tokens": 205745,
+      "mean_tokens": 155.98559514783926
+    }
+  },
+  "paired": {
+    "both_correct": 522,
+    "lost": 180,
+    "gained": 140,
+    "both_wrong": 477,
+    "valid_pairs": 929,
+    "agree": 594,
+    "n": 1319
+  },
+  "changes": {
+    "accuracy_pp": -3.0326004548900665,
+    "file_bytes_pct": -41.02378045499169,
+    "peak_bytes_pct": -37.942198317274865,
+    "prompt_tps_pct": -6.585000146909358,
+    "decode_tps_pct": 43.98898202321773,
+    "latency_ms_pct": -28.716368379584022
+  }
+}
