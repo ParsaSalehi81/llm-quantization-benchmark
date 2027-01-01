@@ -1,0 +1,23 @@
+{
+  "models": [
+    "Q8_0",
+    "Q4_K_M"
+  ],
+  "system": "Solve the problem step by step using a short list of arithmetic equations only. No prose. Write the final answer on a separate line in the format #### <number>.",
+  "context": 1024,
+  "max_tokens": 256,
+  "slots": 16,
+  "threads": 4,
+  "seed": 2026,
+  "timeout_s": 180,
+  "blocks": 4,
+  "test_count": 1319,
+  "performance": {
+    "train_ids": [
+      10,
+      11,
+      12
+    ],
+    "tokens": 96
+  }
+}
