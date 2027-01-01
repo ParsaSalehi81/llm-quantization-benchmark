@@ -32,7 +32,7 @@ def verify(root, out):
     if len(pairs) == 1319:
         require(set(blocks) == set(range(1319)), "test coverage")
     counters = {model: Counter() for model in cfg["models"]}
-    matrix, agreement = Counter(), Counter()
+    matrix, agreement, lengths = Counter(), Counter(), Counter()
     for row in pairs:
         i = int(row["id"])
         require(blocks[i] == int(row["block"]), f"block {i}")
@@ -50,6 +50,7 @@ def verify(root, out):
                         and params["n_predict"] == cfg["max_tokens"] and not params["ignore_eos"]
                         and raw["timings"]["cache_n"] == 0, path)
                 prompt_lengths.add(raw["timings"]["prompt_n"])
+                lengths[model] += raw["timings"]["predicted_n"]
                 require(int(row[model + "_tokens"]) == raw["timings"]["predicted_n"], path)
                 if raw["stop"] == "limit" or raw["context_truncated"]:
                     answer, method = None, "truncated"
@@ -83,6 +84,17 @@ def verify(root, out):
                 and stats["accuracy"] == count / len(pairs), model + " accuracy")
         require(stats["methods"] == counters[model], model + " extraction")
         require(stats["file_bytes"] == (MODELS / f"{model}.gguf").stat().st_size, model + " size")
+        require(stats["output_tokens"] == lengths[model]
+                and stats["outputs_with_usage"] == len(pairs) - counters[model]["timeout"],
+                model + " output length")
+        batch = [json.loads(p.read_text()) for p in (root / "sessions").glob("*.json")]
+        batch = [s for s in batch if s["model"] == model and s["section"] == "answers"]
+        if sum(s["count"] for s in batch) == len(pairs):
+            require(isclose(stats["evaluation_s"], sum(s["elapsed_s"] for s in batch))
+                    and stats["evaluation_peak_bytes"] == max(s["peak_bytes"] for s in batch),
+                    model + " evaluation totals")
+        else:
+            require(stats["evaluation_s"] is None, "partial sessions cannot establish elapsed time")
         rates, latencies, loads, peaks = [], [], {}, []
         for path in (root / "timing" / model).glob("*/*.json"):
             raw = json.loads(path.read_text())

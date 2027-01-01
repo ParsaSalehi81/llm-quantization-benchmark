@@ -1,7 +1,7 @@
 """Static figures from compact results. No model or dataset access needed."""
 
 import csv
-import math
+from statistics import median
 import os
 
 from .prepare import LOCAL
@@ -111,36 +111,81 @@ def inference(folder, summary, meta):
     with (folder / "timing.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     models = summary["models"]
-    n = len(rows) // len(models)
+    rounds = sorted({int(row["block"]) for row in rows})
     tokens = meta["config"]["performance"]["tokens"]
     fig = canvas("Single-request performance",
-                 f"{n} timed requests per model   /   {tokens} generated tokens each"
-                 "   /   Dots show individual trials. Dark ticks mark the median.", 4.0)
-    for i, (key, stat, label, scale) in enumerate([
-            ("prompt_per_second", "prompt_tps", "Prompt · tokens/s", 1),
-            ("predicted_per_second", "decode_tps", "Decode · tokens/s", 1),
-            ("latency_ms", "latency_ms", "End to end · seconds", .001)]):
-        ax = fig.add_axes([.123+i*.289, .17, .24, .45])
+                 f"{tokens} generated tokens per trial   /   Dots show individual trials."
+                 " Lines connect the medians for each round.", 4.65)
+    for col, model in enumerate(models):
+        fig.text(.756+.12*col, .925, model, va="center", color=COLORS[col], weight="bold", size=12)
+    for i, (key, label, scale) in enumerate([
+            ("prompt_per_second", "Prompt · tokens/s", 1),
+            ("predicted_per_second", "Decode · tokens/s", 1),
+            ("latency_ms", "End to end · seconds", .001)]):
+        ax = fig.add_axes([.072+i*.322, .18, .247, .49])
         top = max(float(r[key]) for r in rows) * scale
-        step = 10 ** math.floor(math.log10(top)) / 2
-        baseline(ax, math.ceil(top * 1.1/step) * step)
-        ax.set_title(label, fontsize=11.5, weight="bold", color=INK, pad=9, loc="left")
-        ax.set_ylim(-.5, 1.5)
-        ax.set_yticks([1, 0], list(models) if i == 0 else [])
-        for y, model, color in zip([1, 0], models, COLORS):
-            values = [float(r[key])*scale for r in rows if r["model"] == model]
-            mid = models[model][stat] * scale
-            ax.hlines(y, min(values), max(values), color=color, alpha=.5, lw=2)
-            ax.scatter(values, [y+(j-(n-1)/2)*.34/max(n-1, 1) for j in range(n)],
-                       s=32, facecolor=color, alpha=.75, linewidth=.5, edgecolor="white")
-            ax.vlines(mid, y-.27, y+.27, lw=2, color=INK)
-            ax.text(.025, y, f"{mid:.2f}" if i == 2 else f"{mid:.1f}",
-                    transform=ax.get_yaxis_transform(), va="center", size=12, color=color, weight="bold")
+        ax.set_ylim(0, top * 1.12)
+        ax.set_xlim(.7, len(rounds)+.3)
+        ax.set_xticks([b+1 for b in rounds])
+        ax.set_xlabel("Round", labelpad=5, color=MUTED, size=10.5)
+        ax.yaxis.set_major_locator(MaxNLocator(5))
+        ax.grid(axis="y", color=GRID, lw=.85)
+        ax.tick_params(length=0, labelcolor=MUTED, labelsize=10, pad=5)
+        ax.spines[:].set_visible(False)
+        ax.set_title(label, fontsize=11.5, weight="bold", color=INK, pad=10, loc="left")
+        for model, color, offset in zip(models, COLORS, [-.045, .045]):
+            centers = []
+            for b in rounds:
+                values = [float(r[key])*scale for r in rows
+                          if r["model"] == model and int(r["block"]) == b]
+                centers.append(median(values))
+                ax.scatter([b+1+offset]*len(values), values, s=33, color=color, alpha=.68,
+                           linewidth=.5, edgecolor="white", zorder=3)
+            ax.plot([b+1+offset for b in rounds], centers, color=color, lw=2, zorder=2)
     finish(fig, folder, "inference")
 
+
+def workload(folder, summary, meta):
+    with (folder / "answers.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    cfg = meta["config"]
+    limit = cfg["max_tokens"]
+    fig = canvas("How much work did each model do?",
+                 f"{len(rows):,} questions per model   /   {cfg['slots']} concurrent slots"
+                 f"   /   Natural stopping, up to {limit} generated tokens", 4.7)
+    ax = fig.add_axes([.09, .185, .44, .54])
+    baseline(ax, limit)
+    ax.set_xticks([0, limit//4, limit//2, 3*limit//4, limit])
+    ax.set_yticks(range(0, 101, 25), [f"{i}%" for i in range(0, 101, 25)])
+    ax.set_ylim(0, 100)
+    ax.grid(axis="y", color=GRID, lw=.85)
+    ax.set_xlabel("Generated tokens", color=MUTED, labelpad=6)
+    ax.set_title("Responses finished by each token count", loc="left", size=11.5,
+                 color=INK, weight="bold", pad=10)
+    labels = ["Mean length", "Hit a limit", "Evaluation time"]
+    for j, label in enumerate(labels):
+        fig.text(.586, .565-j*.145, label, size=11.2, color=MUTED, va="center")
+    for col, ((model, stats), color) in enumerate(zip(summary["models"].items(), COLORS)):
+        lengths = sorted(int(r[f"{model}_tokens"]) for r in rows
+                         if r[f"{model}_method"] not in ("truncated", "timeout"))
+        ax.step([0, *lengths, limit], [0, *[100*i/len(rows) for i in range(1, len(lengths)+1)],
+                                      100*len(lengths)/len(rows)], color=color, lw=2.3, where="post")
+        x = .813 + col*.135
+        fig.text(x, .705, model, color=color, size=12, ha="right", weight="bold")
+        seconds = stats["evaluation_s"]
+        mean = stats["mean_tokens"]
+        values = [f"{mean:.1f} tok" if mean else "N/A",
+                  f"{stats['methods'].get('truncated', 0)/len(rows):.1%}",
+                  f"{seconds/60:.1f} min" if seconds else "N/A"]
+        for j, value in enumerate(values):
+            fig.text(x, .565-j*.145, value, size=11.5, ha="right", va="center",
+                     weight="bold", color=color)
+    fig.text(.586, .122, "Startup and warm-up excluded.", color=MUTED, size=10.5)
+    finish(fig, folder, "workload")
 
 def plot(folder, summary):
     meta = load(folder / "metadata.json")
     tradeoffs(folder, summary)
     stability(folder, summary)
     inference(folder, summary, meta)
+    workload(folder, summary, meta)

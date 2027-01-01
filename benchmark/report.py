@@ -98,6 +98,12 @@ def analyze(folder: Path):
         stats["file_bytes"] = weights["bytes"]
         stats["evaluation_peak_bytes"] = max((s["peak_bytes"] for s in batch), default=None)
         stats["evaluation_sessions_complete"] = sum(s["count"] for s in batch) == expected
+        stats["evaluation_s"] = (sum(s["elapsed_s"] for s in batch)
+                                  if stats["evaluation_sessions_complete"] else None)
+        tokens = [int(p[f"{model}_tokens"]) for p in pairs if p[f"{model}_tokens"]]
+        stats["outputs_with_usage"] = len(tokens)
+        stats["output_tokens"] = sum(tokens)
+        stats["mean_tokens"] = sum(tokens) / len(tokens) if tokens else None
         summary[model] = stats
     a, b = summary.values()
     paired = compare(*scores)

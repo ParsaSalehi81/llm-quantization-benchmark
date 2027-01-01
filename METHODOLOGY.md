@@ -34,6 +34,8 @@ Each of four rounds starts a fresh single-slot server per model, warms it with t
 | Prompt rate | Median of 12 per-request rates, prompt tokens divided by prompt seconds. |
 | Decode rate | Median of 12 per-request rates. This build counts the first output token in prefill, leaving 95 decode steps divided by decode seconds. |
 | Latency | Median client time from sending a local completion request to receiving and decoding its full JSON response. Includes prefill and generation. |
+| Output length | Mean server-reported generated tokens for test responses with token counts. Includes generations stopped at the limit. |
+| Evaluation time | Sum of the four 16-slot test blocks per model, including dispatch and per-example writes. Excludes startup, warm-up and the separate timed trials. With incomplete session logs this total is omitted. |
 | File size | GGUF bytes divided by 2³⁰. |
 | Peak memory | Largest single-slot server lifetime physical footprint observed before shutdown, read via macOS `proc_pid_rusage` v4. Direct loading avoids omitting memory-mapped weights. Includes process overhead and excludes other apps. This is neither total system RAM nor a separate GPU allocation. |
 
